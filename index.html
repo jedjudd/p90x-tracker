@@ -306,6 +306,119 @@
   .hist-pct-bar { height: 4px; border-radius: 2px; background: #2a2a2a; overflow: hidden; margin-top: 3px; }
   .hist-pct-fill { height: 100%; border-radius: 2px; }
   .hist-empty { text-align: center; padding: 32px 0; color: var(--muted); font-size: 13px; }
+
+  /* ========== SLEEP TRACKER ========== */
+  .sleep-summary-card { background: linear-gradient(135deg, #001020, #001830); border: 1px solid var(--blue); }
+  .sleep-summary-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+  .sleep-summary-metric { text-align: center; }
+  .sleep-summary-metric .val { font-size: 22px; font-weight: 900; color: var(--blue); }
+  .sleep-summary-metric .lbl { font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; }
+
+  .sleep-section { margin-bottom: 14px; }
+  .sleep-section:last-child { margin-bottom: 0; }
+  .sleep-section-title { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .sleep-chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .sleep-chip {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.18s; min-width: 48px; text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sleep-chip:active { background: var(--blue); color: #fff; transform: scale(0.93); }
+  .sleep-chip.selected { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 0 6px rgba(30,136,229,0.4); }
+  .sleep-chip.other { background: transparent; }
+
+  .sleep-time-inputs { display: flex; gap: 8px; }
+  .sleep-time-inputs input[type="time"] {
+    flex: 1; padding: 10px; background: var(--card2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-size: 14px; font-weight: 600;
+    -webkit-appearance: none; appearance: none; text-align: center;
+  }
+
+  .sleep-eye-selector { display: flex; justify-content: space-around; margin-top: 8px; flex-wrap: wrap; gap: 8px; }
+  .sleep-eye-btn {
+    font-size: 22px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--border);
+    background: var(--card2); cursor: pointer; transition: all 0.18s; display: flex;
+    align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+  }
+  .sleep-eye-btn:active { transform: scale(0.93); }
+  .sleep-eye-btn.selected { border-color: var(--blue); background: rgba(30,136,229,0.15); box-shadow: 0 0 8px rgba(30,136,229,0.5); }
+  .sleep-eye-btn .eye-label { font-size: 9px; display: block; color: var(--muted); margin-top: 2px; }
+
+  .sleep-collapse { border-top: 1px solid var(--border); margin-top: 10px; }
+  .sleep-collapse-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .sleep-collapse-header .lbl { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; }
+  .sleep-chevron { font-size: 12px; color: var(--muted); transition: transform 0.2s; }
+  .sleep-collapse.open .sleep-chevron { transform: rotate(180deg); }
+  .sleep-collapse-content { display: none; }
+  .sleep-collapse.open .sleep-collapse-content { display: block; }
+
+  .sleep-input-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .sleep-input-group label { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; }
+  .sleep-input-group input {
+    width: 100%; padding: 10px; background: var(--card2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-size: 14px; font-weight: 600;
+    -webkit-appearance: none; appearance: none; text-align: center;
+  }
+  .sleep-input-group input:focus { outline: none; border-color: var(--blue); }
+
+  .sleep-wake-time-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .sleep-wake-time-row input { flex: 1; }
+  .sleep-wake-remove {
+    width: 26px; height: 26px; border-radius: 6px; border: none; background: #2a2a2a;
+    color: var(--muted); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .sleep-wake-add {
+    width: 100%; padding: 8px; border-radius: 8px; border: 1px dashed var(--border);
+    background: transparent; color: var(--blue); font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.18s; -webkit-tap-highlight-color: transparent;
+  }
+  .sleep-wake-add:active { background: rgba(30,136,229,0.1); border-color: var(--blue); }
+
+  .sleep-week-banner {
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    border: 1px solid var(--blue); background: linear-gradient(135deg, #001020, #001830);
+  }
+  .sleep-week-banner.baseline { background: linear-gradient(135deg, #1a0000, #2d0000); border-color: var(--red); }
+  .sleep-week-banner.supplement { border-color: var(--green); }
+  .sleep-supplement-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.5px; background: rgba(67,160,71,0.2);
+    color: var(--green); border: 1px solid var(--green); margin-left: 8px;
+  }
+
+  .sleep-comparison { border-radius: 12px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .sleep-comparison-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .sleep-comparison-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sleep-comparison-table td { padding: 7px 8px; border-bottom: 1px solid #1e1e1e; vertical-align: middle; }
+  .sleep-comparison-table td:first-child { color: var(--muted); font-size: 11px; }
+  .sleep-comp-val { font-weight: 700; text-align: center; }
+  .sleep-comp-baseline { color: var(--blue); }
+  .sleep-comp-current { color: var(--text); }
+  .sleep-comp-change { font-weight: 800; text-align: center; font-size: 11px; }
+  .sleep-comp-change.up { color: var(--green); }
+  .sleep-comp-change.down { color: var(--orange); }
+  .sleep-comp-change.neutral { color: var(--muted); }
+  .sleep-comp-header { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sleep-comp-header td { border-top: 1px solid var(--border); }
+
+  .sleep-photo-card {
+    background: linear-gradient(135deg, #1a0a00, #1a0000); border: 1px solid var(--red-dark);
+    border-radius: 12px; padding: 14px; margin-bottom: 12px;
+  }
+  .sleep-photo-due { background: linear-gradient(135deg, #1a0a00, #2a0000); }
+
+  .sleep-history-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sleep-history-table th { color: var(--muted); font-size: 9px; letter-spacing: 0.8px; padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); text-transform: uppercase; }
+  .sleep-history-table td { padding: 8px; border-bottom: 1px solid #1e1e1e; color: var(--text); vertical-align: middle; }
+  .sleep-history-table tr:last-child td { border-bottom: none; }
+  .sleep-history-score { font-weight: 700; }
+  .sleep-history-score.good { color: var(--green); }
+  .sleep-history-score.ok { color: var(--blue); }
+  .sleep-history-score.poor { color: var(--orange); }
 </style>
 </head>
 <body>
@@ -417,6 +530,27 @@
           <div style="height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden;">
             <div id="home-taper-progress" style="height:100%;background:var(--green);border-radius:2px;transition:width 0.4s;"></div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleep Summary (Today tab) -->
+    <div class="card sleep-summary-card" id="sleep-summary-card">
+      <div class="sleep-summary-row">
+        <div class="sleep-summary-metric">
+          <div class="val" id="sleep-summary-score">--</div>
+          <div class="lbl">Sleep Score</div>
+        </div>
+        <div class="sleep-summary-metric">
+          <div class="val" id="sleep-summary-hours">--</div>
+          <div class="lbl">Hours</div>
+        </div>
+        <div class="sleep-summary-metric">
+          <div class="val" id="sleep-summary-rated">--</div>
+          <div class="lbl">Rested (1-10)</div>
+        </div>
+        <div style="flex-shrink: 0; text-align: right;">
+          <button class="btn-secondary" style="padding:6px 12px;font-size:11px;height:auto;" onclick="switchTab('sleep',document.getElementById('nav-sleep'))">🌙 Log Sleep</button>
         </div>
       </div>
     </div>
@@ -644,6 +778,7 @@
       <div id="hist-chart-tabs" style="display:flex;gap:8px;margin-bottom:10px;">
         <button class="hist-tab-btn active" onclick="setHistChart('food',this)">Food</button>
         <button class="hist-tab-btn" onclick="setHistChart('caffeine',this)">Caffeine</button>
+        <button class="hist-tab-btn" onclick="setHistChart('sleep',this)">Sleep</button>
       </div>
       <div class="hist-chart-wrap"><canvas id="hist-chart"></canvas></div>
     </div>
@@ -797,6 +932,11 @@
     </div>
 
   </div>
+
+  <!-- TAB: SLEEP -->
+  <div class="tab-panel" id="tab-sleep">
+    <div id="sleep-content"></div>
+  </div>
 </div>
 
 <nav id="bottom-nav">
@@ -805,6 +945,9 @@
   </button>
   <button class="nav-btn" onclick="switchTab('caffeine', this)">
     <span class="icon">☕</span>CAFFEINE
+  </button>
+  <button class="nav-btn" id="nav-sleep" onclick="switchTab('sleep', this)">
+    <span class="icon">🌙</span>SLEEP
   </button>
   <button class="nav-btn" onclick="switchTab('guide', this)">
     <span class="icon">🍽️</span>GUIDE
@@ -1091,7 +1234,12 @@ let state = {
   caffeineLog: JSON.parse(localStorage.getItem('p90x_caf_log') || '{}'),
   caffeineGoal: parseInt(localStorage.getItem('p90x_caf_goal') || '270'),
   caffeinePreworkout: parseInt(localStorage.getItem('p90x_caf_preworkout') || '150'),
-  caffeineTaper: JSON.parse(localStorage.getItem('p90x_caf_taper') || 'null')
+  caffeineTaper: JSON.parse(localStorage.getItem('p90x_caf_taper') || 'null'),
+  sleepLog: JSON.parse(localStorage.getItem('p90x_sleep_log') || '{}'),
+  sleepBaselineStart: localStorage.getItem('p90x_sleep_baseline_start') || null,
+  sleepSupplementStart: localStorage.getItem('p90x_sleep_supp_start') || null,
+  sleepPhotoDate: localStorage.getItem('p90x_sleep_photo_date') || null,
+  sleepPhotoEnabled: localStorage.getItem('p90x_sleep_photo_enabled') !== 'false'
 };
 if (!state.reminders) {
   state.reminders = {};
@@ -1180,6 +1328,11 @@ function saveState() {
   localStorage.setItem('p90x_caf_goal', state.caffeineGoal);
   localStorage.setItem('p90x_caf_preworkout', state.caffeinePreworkout);
   localStorage.setItem('p90x_caf_taper', JSON.stringify(state.caffeineTaper));
+  localStorage.setItem('p90x_sleep_log', JSON.stringify(state.sleepLog));
+  localStorage.setItem('p90x_sleep_baseline_start', state.sleepBaselineStart);
+  localStorage.setItem('p90x_sleep_supp_start', state.sleepSupplementStart);
+  localStorage.setItem('p90x_sleep_photo_date', state.sleepPhotoDate);
+  localStorage.setItem('p90x_sleep_photo_enabled', state.sleepPhotoEnabled);
   syncDirty = true;
   updateHdrSync();
 }
@@ -1235,6 +1388,7 @@ function shiftViewDate(delta) {
   renderTodayTab();
   const activeTab = document.querySelector('.tab-panel.active');
   if (activeTab && activeTab.id === 'tab-caffeine') renderCaffeineTab();
+  if (activeTab && activeTab.id === 'tab-sleep')   renderSleepTab();
 }
 
 function jumpToToday() {
@@ -1243,6 +1397,7 @@ function jumpToToday() {
   renderTodayTab();
   const activeTab = document.querySelector('.tab-panel.active');
   if (activeTab && activeTab.id === 'tab-caffeine') renderCaffeineTab();
+  if (activeTab && activeTab.id === 'tab-sleep')   renderSleepTab();
 }
 
 function calcCalories(tracking) {
@@ -1308,6 +1463,7 @@ function switchTab(tab, btn) {
   if (tab === 'caffeine') renderCaffeineTab();
   if (tab === 'history') renderHistoryTab();
   if (tab === 'coach')   renderAuditLog();
+  if (tab === 'sleep')   renderSleepTab();
 }
 
 // ========== TODAY TAB ==========
@@ -1316,6 +1472,7 @@ function renderTodayTab() {
   updateSummary();
   renderStreak();
   updateHomeCafCard();
+  renderSleepSummary();
 }
 
 function renderFoodGroups() {
@@ -1864,7 +2021,10 @@ function buildSyncPayload() {
       bfGoal:     state.bfGoal     || '',
       bodyWeight: state.bodyWeight || '',
       phase:      state.phase,
-      caffeineGoal: state.caffeineGoal || 270
+       caffeineGoal: state.caffeineGoal || 270,
+      sleepBaselineStart: state.sleepBaselineStart,
+      sleepSupplementStart: state.sleepSupplementStart,
+      sleepLog: state.sleepLog
     }
   };
 }
@@ -1950,7 +2110,7 @@ async function loadFromSheet() {
       json.bfLog.forEach(e => { if (!existing.has(e.date)) state.bfLog.push(e); });
       state.bfLog.sort((a,b) => a.date.localeCompare(b.date));
     }
-    // Merge caffeine log (sheet entries win for dates not already in local log)
+  // Merge caffeine log (sheet entries win for dates not already in local log)
     if (json.cafLog && typeof json.cafLog === 'object') {
       Object.entries(json.cafLog).forEach(([date, entry]) => {
         if (!state.caffeineLog[date] || state.caffeineLog[date].length === 0) {
@@ -1958,12 +2118,23 @@ async function loadFromSheet() {
         }
       });
     }
+    // Merge sleep log
+    if (json.sleepLog && typeof json.sleepLog === 'object') {
+      Object.entries(json.sleepLog).forEach(([date, entry]) => {
+        state.sleepLog[date] = entry;
+      });
+    }
+    if (json.sleepBaselineStart) state.sleepBaselineStart = json.sleepBaselineStart;
+    if (json.sleepSupplementStart) state.sleepSupplementStart = json.sleepSupplementStart;
+    if (json.sleepPhotoDate) state.sleepPhotoDate = json.sleepPhotoDate;
     // Restore settings
     if (json.settings) {
       if (json.settings.bfGoal)       state.bfGoal       = parseFloat(json.settings.bfGoal);
       if (json.settings.bodyWeight)   state.bodyWeight    = parseFloat(json.settings.bodyWeight);
       if (json.settings.phase)        state.phase         = parseInt(json.settings.phase);
       if (json.settings.caffeineGoal) state.caffeineGoal  = parseInt(json.settings.caffeineGoal);
+      if (json.settings.sleepBaselineStart) state.sleepBaselineStart = json.settings.sleepBaselineStart;
+      if (json.settings.sleepSupplementStart) state.sleepSupplementStart = json.settings.sleepSupplementStart;
     }
 
     state.lastSync = new Date().toISOString();
@@ -1971,7 +2142,7 @@ async function loadFromSheet() {
     updateSyncStatus();
     renderTodayTab();
     renderHistoryTab();
-    addAuditEntry('LOAD ←', 'ok', `Got ${Object.keys(json.tracking||{}).length} tracking days, ${(json.bfLog||[]).length} BF entries, ${Object.keys(json.cafLog||{}).length} caffeine days`);
+    addAuditEntry('LOAD ←', 'ok', `Got ${Object.keys(json.tracking||{}).length} tracking days, ${(json.bfLog||[]).length} BF entries, ${Object.keys(json.cafLog||{}).length} caffeine days, ${Object.keys(json.sleepLog||{}).length} sleep entries`);
     showToast('✅ Data loaded from Google Sheets!', 2500);
   } catch (err) {
     addAuditEntry('LOAD ←', 'err', err.message + ' | URL: ' + (state.scriptUrl || 'not set'));
@@ -2013,8 +2184,6 @@ function init() {
     updateRMRDisplay(state.bodyWeight);
   }
 }
-
-// ========== CAFFEINE TRACKER ==========
 const CAF_QUICK = [
   { label:'Pre-Workout', mg: 150 },
   { label:'Coffee', mg: 95 },
@@ -2398,6 +2567,28 @@ function renderGoalProgress() {
   }
   const foodAvg = foodDays ? Math.round(foodSum / foodDays) : null;
 
+  // 7-day sleep score avg
+  let sleepSum = 0, sleepDays = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today + 'T12:00:00');
+    d.setDate(d.getDate() - i);
+    const ds = localDateStr(d);
+    const s = state.sleepLog[ds];
+    if (s && s.sleepScore != null) { sleepSum += s.sleepScore; sleepDays++; }
+  }
+  const sleepAvg = sleepDays ? Math.round(sleepSum / sleepDays) : null;
+
+  // 7-day avg roll-over wakes
+  let rollSum = 0, rollDays = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today + 'T12:00:00');
+    d.setDate(d.getDate() - i);
+    const ds = localDateStr(d);
+    const s = state.sleepLog[ds];
+    if (s && s.rollOverWakes != null) { rollSum += s.rollOverWakes; rollDays++; }
+  }
+  const rollAvg = rollDays ? (rollSum / rollDays).toFixed(1) : null;
+
   const bfColor   = (currentBf && bfGoal) ? (currentBf <= bfGoal ? 'var(--green)' : currentBf <= bfGoal + 3 ? 'var(--orange)' : 'var(--red)') : 'var(--text)';
   const cafColor  = cafAvg !== null ? (cafAvg <= cafGoal ? 'var(--green)' : cafAvg <= cafGoal * 1.2 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)';
   const foodColor = foodAvg !== null ? (foodAvg >= 90 ? 'var(--green)' : foodAvg >= 60 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)';
@@ -2429,7 +2620,19 @@ function renderGoalProgress() {
           ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${taperPct}%;background:var(--green)"></div></div>`
           : cafAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${Math.min(100,Math.round(cafAvg/cafGoal*100))}%;background:${cafColor}"></div></div>` : ''}
       </div>
-    </div>`;
+      <div class="goal-progress-item">
+        <div class="goal-progress-label">Sleep Score (7d avg)</div>
+        <div class="goal-progress-val" style="color:${sleepAvg !== null ? (sleepAvg >= 85 ? 'var(--green)' : sleepAvg >= 70 ? 'var(--blue)' : 'var(--orange)') : 'var(--muted)'}">${sleepAvg !== null ? sleepAvg + '' : '—'}</div>
+        <div class="goal-progress-sub">Out of 100</div>
+        ${sleepAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${sleepAvg}%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div>` : ''}
+     </div>
+       <div class="goal-progress-item">
+         <div class="goal-progress-label">Roll-Over Wakes (7d avg)</div>
+         <div class="goal-progress-val" style="color:${rollAvg !== null ? (rollAvg <= 1 ? 'var(--green)' : rollAvg <= 3 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)'}">${rollAvg !== null ? rollAvg + '' : '—'}</div>
+         <div class="goal-progress-sub">Lower is better</div>
+         ${rollAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${Math.max(1,100-Math.round(rollAvg*20))}%;background:linear-gradient(90deg,var(--green),var(--orange))"></div></div>` : ''}
+       </div>
+      </div>`;
 }
 
 function renderHistChart() {
@@ -2449,6 +2652,17 @@ function renderHistChart() {
     datasets = [
       { type:'line', label:'Goal', data:goalLine, borderColor:'rgba(229,57,53,0.5)', borderWidth:1.5, borderDash:[4,4], pointRadius:0, fill:false, yAxisID:'yA', spanGaps:true },
       { label:'Caffeine (mg)', data:cafData, backgroundColor:'rgba(30,136,229,0.5)', borderColor:'#1e88e5', borderWidth:1, borderRadius:3, yAxisID:'yA' }
+    ];
+   } else if (histChartMode === 'sleep') {
+    const scoreData = days.map(d => { const s = state.sleepLog[d]; return s && s.sleepScore != null ? s.sleepScore : null; });
+    const durData   = days.map(d => { const s = state.sleepLog[d]; return s && s.sleepDuration != null ? s.sleepDuration : null; });
+    const energyData= days.map(d => { const s = state.sleepLog[d]; return s && s.energy3pm != null ? s.energy3pm : null; });
+    const rollData  = days.map(d => { const s = state.sleepLog[d]; return s && s.rollOverWakes != null ? s.rollOverWakes : null; });
+    datasets = [
+      { label:'Sleep Duration (hrs)', data:durData, backgroundColor:'rgba(30,136,229,0.5)', borderColor:'#1e88e5', borderWidth:1, borderRadius:3, yAxisID:'yDur', spanGaps:true },
+      { type:'line', label:'Sleep Score', data:scoreData, borderColor:'#43a047', borderWidth:2, pointRadius:3, pointBackgroundColor:'#43a047', tension:0.3, yAxisID:'yScore', spanGaps:true },
+      { type:'line', label:'3PM Energy', data:energyData, borderColor:'#ff6f00', borderWidth:1.5, borderDash:[4,4], pointRadius:2, pointBackgroundColor:'#ff6f00', tension:0.3, yAxisID:'yEnergy', spanGaps:true },
+      { type:'line', label:'Roll-Over Wakes', data:rollData, borderColor:'#ab47bc', borderWidth:1.5, borderDash:[2,4], pointRadius:2, pointBackgroundColor:'#ab47bc', tension:0.3, yAxisID:'yRoll', spanGaps:true }
     ];
   } else {
     const pctData = days.map(d => state.tracking[d] ? calcCompletionForDate(state.tracking[d]).pct : null);
@@ -2470,6 +2684,12 @@ function renderHistChart() {
       scales: histChartMode === 'caffeine' ? {
         x: { ticks:{ color:'#555', font:{ size:9 }, maxRotation:45 }, grid:{ color:'#1e1e1e' } },
         yA: { position:'left', ticks:{ color:'#1e88e5', font:{ size:9 }, callback: v => v+'mg' }, grid:{ color:'#1e1e1e' } }
+      } : histChartMode === 'sleep' ? {
+        x: { ticks:{ color:'#555', font:{ size:9 }, maxRotation:45 }, grid:{ color:'#1e1e1e' } },
+        yDur: { position:'left', min:0, max:12, ticks:{ color:'#1e88e5', font:{ size:9 }, callback: v => v+'h' }, grid:{ color:'#1e1e1e' } },
+        yScore: { position:'right', min:0, max:100, ticks:{ color:'#43a047', font:{ size:9 }, callback: v => v }, grid:{ display:false } },
+        yEnergy: { position:'right', min:0, max:10, ticks:{ color:'#ff6f00', font:{ size:9 }, callback: v => v }, grid:{ display:false }, offset:true },
+        yRoll: { position:'right', min:0, max:10, ticks:{ color:'#ab47bc', font:{ size:9 }, callback: v => v }, grid:{ display:false }, offset:true }
       } : {
         x: { ticks:{ color:'#555', font:{ size:9 }, maxRotation:45 }, grid:{ color:'#1e1e1e' } },
         yPct: { position:'left', min:0, max:100, ticks:{ color:'#e53935', font:{ size:9 }, callback: v => v+'%' }, grid:{ color:'#1e1e1e' } },
@@ -2487,7 +2707,7 @@ function renderHistTable() {
     d.setDate(d.getDate() - i);
     days.push(localDateStr(d));
   }
-  const tracked = days.filter(d => state.tracking[d] || (state.caffeineLog[d] && state.caffeineLog[d].length));
+  const tracked = days.filter(d => state.tracking[d] || (state.caffeineLog[d] && state.caffeineLog[d].length) || state.sleepLog[d]);
   const wrap = document.getElementById('hist-table-wrap');
   if (!tracked.length) {
     wrap.innerHTML = '<div class="hist-empty">No entries yet — start logging on the Today tab!</div>';
@@ -2495,24 +2715,32 @@ function renderHistTable() {
   }
   const targetCal = calcTargetCal();
   const cafGoal   = state.caffeineGoal || 270;
-  let html = `<table class="hist-table"><thead><tr><th>Date</th><th>Food</th><th>Calories</th><th>Caffeine</th></tr></thead><tbody>`;
+  let html = `<table class="hist-table"><thead><tr><th>Date</th><th>Food</th><th>Calories</th><th>Caffeine</th><th>Sleep</th></tr></thead><tbody>`;
   tracked.forEach(d => {
     const t      = state.tracking[d];
     const comp   = t ? calcCompletionForDate(t) : { pct:0 };
     const cal    = t ? calcCalories(t) : 0;
     const cafLog = state.caffeineLog[d] || [];
     const cafMg  = cafLog.reduce((s,e)=>s+e.mg, 0);
+    const sl     = state.sleepLog[d];
+    const sleepScore = sl && sl.sleepScore != null ? sl.sleepScore : null;
+    const sleepDur   = sl && sl.sleepDuration != null ? sl.sleepDuration : null;
+    const rollWakes  = sl && sl.rollOverWakes != null ? sl.rollOverWakes : null;
     const isToday = d === today;
     const dt = new Date(d + 'T12:00:00');
     const dateLabel = isToday ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
     const pctColor = comp.pct >= 100 ? 'var(--green)' : comp.pct >= 60 ? 'var(--orange)' : (t ? 'var(--red)' : 'var(--muted)');
     const calColor = t ? (cal >= targetCal ? 'var(--green)' : cal >= targetCal * 0.8 ? 'var(--orange)' : 'var(--muted)') : 'var(--muted)';
     const cafColor = cafMg > 0 ? (cafMg <= cafGoal ? 'var(--green)' : cafMg <= cafGoal * 1.2 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)';
+    const sleepClass = sleepScore !== null ? (sleepScore >= 85 ? 'good' : sleepScore >= 70 ? 'ok' : 'poor') : '';
+    const sleepText = sleepScore !== null ? sleepScore + (sleepDur ? '/' + sleepDur + 'h' : '') : (rollWakes != null ? rollWakes + ' rollovers' : '—');
+    const rolloversBadge = rollWakes != null && rollWakes > 0 ? '<span style="display:inline-block;background:rgba(171,71,187,0.15);color:#ab47bc;border-radius:4px;padding:0 4px;font-size:10px;">' + rollWakes + '🔄</span>' : '';
     html += `<tr onclick="goToDate('${d}')">
       <td style="font-weight:700;${isToday?'color:var(--red)':''}">${dateLabel}</td>
       <td style="font-weight:800;color:${pctColor}">${t ? comp.pct+'%' : '—'}</td>
       <td style="font-weight:700;color:${calColor}">${t ? cal.toLocaleString() : '—'}</td>
       <td style="font-weight:700;color:${cafColor}">${cafMg > 0 ? cafMg+'mg' : '—'}</td>
+      <td style="font-weight:700;" class="sleep-history-score ${sleepClass}">${sleepText} ${rolloversBadge}</td>
     </tr>`;
   });
   html += '</tbody></table>';
@@ -2562,6 +2790,607 @@ function renderAuditLog() {
 function clearAuditLog() {
   localStorage.removeItem('p90x_audit');
   renderAuditLog();
+}
+
+// ========== SLEEP TRACKER ==========
+const EYE_ICONS = [
+  { key:'normal',    label:'Normal',       icon:'😊' },
+  { key:'tired',     label:'Tired/Sore',   icon:'😴' },
+  { key:'dry',       label:'Dry/Red-rimmed', icon:'👁️' },
+  { key:'puffy',     label:'Puffy/Baggy',  icon:'🤕' },
+  { key:'bloodshot', label:'Bloodshot',    icon:'😵' }
+];
+
+const SCREEN_TIME_PRESETS = [
+  {val:'19:00',label:'7 PM'},{val:'20:00',label:'8 PM'},{val:'21:00',label:'9 PM'},
+  {val:'22:00',label:'10 PM'},{val:'23:00',label:'11 PM'},{val:'00:00',label:'12 AM'},{val:'01:00',label:'1 AM'}
+];
+const BEDTIME_PRESETS = [
+  {val:'20:00',label:'8 PM'},{val:'21:00',label:'9 PM'},{val:'22:00',label:'10 PM'},
+  {val:'23:00',label:'11 PM'},{val:'00:00',label:'12 AM'},{val:'01:00',label:'1 AM'},{val:'02:00',label:'2 AM'},{val:'03:00',label:'3 AM'}
+];
+const AWAKE_MINUTE_PRESETS = [0, 5, 10, 15, 30, 60];
+const WAKE_COUNT_VALUES = [0, 1, 2, 3, 4, 5];
+const SLEEP_RATING_VALUES = [1,2,3,4,5,6,7,8,9,10];
+
+const SLEEP_COMPARE_FIELDS = [
+  { key:'sleepScore',            label:'Sleep Score',      better:'higher', fmt:v => v != null ? Math.round(v) : null },
+  { key:'sleepDuration',         label:'Duration',         better:'higher', fmt:v => v != null ? v.toFixed(1) : null, unit:'h' },
+  { key:'sleepTime',             label:'Sleep Time',       better:'earlier', fmt:v => v != null ? formatTimeDisplay(v) : '—' },
+  { key:'sleepRegularity',       label:'Regularity',       better:'higher', fmt:v => v != null ? Math.round(v) : null },
+  { key:'wakeUpsWatch',          label:'Watch Wake-ups',   better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
+  { key:'rememberedWakeUpCount', label:'Remembered Wakes', better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
+  { key:'rollOverWakes',         label:'Roll-Over Wakes',  better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
+  { key:'restedRating',          label:'Rested (1-10)',    better:'higher', fmt:v => v != null ? v.toFixed(1) : null },
+  { key:'minutesToAwake',        label:'Min to Awake (min)',     better:'lower',  fmt:v => v != null ? Math.round(v) : null },
+  { key:'energy3pm',             label:'3PM Energy',       better:'higher', fmt:v => v != null ? v.toFixed(1) : null }
+];
+
+function getSleepEntry(date) {
+  if (!state.sleepLog[date]) state.sleepLog[date] = {};
+  return state.sleepLog[date];
+}
+
+function setSleepField(field, value) {
+  const entry = getSleepEntry(viewDate);
+  entry[field] = value;
+  if (!state.sleepBaselineStart) state.sleepBaselineStart = viewDate;
+  saveState();
+  markDirty();
+  renderSleepTab();
+  renderSleepSummary();
+}
+
+function addWakeTime() {
+  const entry = getSleepEntry(viewDate);
+  if (!entry.rememberedWakeTimes) entry.rememberedWakeTimes = [];
+  entry.rememberedWakeTimes.push('');
+  saveState();
+  renderSleepTab();
+}
+
+function removeWakeTime(idx) {
+  const entry = getSleepEntry(viewDate);
+  if (entry.rememberedWakeTimes) entry.rememberedWakeTimes.splice(idx, 1);
+  saveState();
+  renderSleepTab();
+}
+
+function updateWakeTime(idx, val) {
+  const entry = getSleepEntry(viewDate);
+  if (!entry.rememberedWakeTimes) entry.rememberedWakeTimes = [];
+  entry.rememberedWakeTimes[idx] = val;
+  saveState();
+}
+
+function clearSleepEntry() {
+  if (confirm('Clear all sleep data for ' + formatDate(viewDate) + '?')) {
+    delete state.sleepLog[viewDate];
+    saveState();
+    markDirty();
+    renderSleepTab();
+    renderSleepSummary();
+    showToast('Sleep entry cleared');
+  }
+}
+
+function toggleWatchSync() {
+  const el = document.getElementById('sleep-watch-collapse');
+  if (el) el.classList.toggle('open');
+}
+
+function getSleepWeekInfo(date) {
+  if (!state.sleepBaselineStart) return { week:0, dayInWeek:0, isBaseline:false };
+  const start = new Date(state.sleepBaselineStart + 'T12:00:00');
+  const target = new Date(date + 'T12:00:00');
+  const dayDiff = Math.floor((target - start) / (1000*60*60*24));
+  if (dayDiff < 0) return { week:0, dayInWeek:0, isBaseline:false };
+  const weekNum = Math.floor(dayDiff / 7) + 1;
+  const dayInWeek = (dayDiff % 7) + 1;
+  return { week: weekNum, dayInWeek, isBaseline: weekNum === 1 };
+}
+
+function getSupplementDay(date) {
+  if (!state.sleepSupplementStart) return null;
+  const start = new Date(state.sleepSupplementStart + 'T12:00:00');
+  const target = new Date(date + 'T12:00:00');
+  const dayDiff = Math.floor((target - start) / (1000*60*60*24));
+  if (dayDiff < 0) return null;
+  return dayDiff + 1;
+}
+
+function toggleSupplementStart(checked) {
+  if (checked) {
+    state.sleepSupplementStart = viewDate;
+    if (!state.sleepBaselineStart) state.sleepBaselineStart = viewDate;
+  } else {
+    state.sleepSupplementStart = null;
+  }
+  saveState();
+  markDirty();
+  renderSleepTab();
+  renderSleepSummary();
+  showToast(checked ? 'Yu Sleep Day 1 tagged!' : 'Supplement tag removed');
+}
+
+function shouldShowComparison() {
+  if (!state.sleepBaselineStart) return false;
+  const info = getSleepWeekInfo(viewDate);
+  return info.week >= 2;
+}
+
+function getWeekDateRange(weekNum) {
+  if (!state.sleepBaselineStart) return null;
+  const start = new Date(state.sleepBaselineStart + 'T12:00:00');
+  start.setDate(start.getDate() + (weekNum - 1) * 7);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 6);
+  return { start: localDateStr(start), end: localDateStr(end) };
+}
+
+function computeWeeklyAverages(weekStart, weekEnd) {
+  const start = new Date(weekStart + 'T12:00:00');
+  const end = new Date(weekEnd + 'T12:00:00');
+  const entries = [];
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const ds = localDateStr(d);
+    const e = state.sleepLog[ds];
+    if (e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.energy3pm != null || e.sleepTime || e.rollOverWakes != null)) entries.push(e);
+  }
+  const avgFields = ['sleepScore','sleepDuration','sleepRegularity','wakeUpsWatch','restedRating','minutesToAwake','rememberedWakeUpCount','rollOverWakes','energy3pm'];
+  const avgs = {};
+  avgFields.forEach(f => {
+    const vals = entries.map(e => e[f]).filter(v => v != null && !isNaN(v));
+    avgs[f] = vals.length ? vals.reduce((a,b) => a+b, 0) / vals.length : null;
+  });
+  // Average sleep time (convert HH:MM to minutes, average, format back)
+  const sleepTimeVals = entries.map(e => e.sleepTime).filter(v => v && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v));
+  if (sleepTimeVals.length) {
+    const totalMin = sleepTimeVals.reduce((sum, t) => {
+      const [h, m] = t.split(':').map(Number);
+      const minFromMidnight = h * 60 + m;
+      // Handle overnight: if time is before noon, treat as previous day
+      return sum + (minFromMidnight < 60 ? minFromMidnight + 1440 : minFromMidnight);
+    }, 0);
+    let avgMin = Math.round(totalMin / sleepTimeVals.length);
+    if (avgMin >= 1440) avgMin -= 1440; // Back to 24-hour range
+    const h = Math.floor(avgMin / 60).toString().padStart(2, '0');
+    const m = (avgMin % 60).toString().padStart(2, '0');
+    avgs.sleepTime = `${h}:${m}`;
+  } else {
+    avgs.sleepTime = null;
+  }
+  avgs.dayCount = entries.length;
+  return avgs;
+}
+
+function formatTimeDisplay(val) {
+  if (!val || val === '') return '--';
+  const parts = val.split(':');
+  if (parts.length !== 2) return val;
+  const h = parseInt(parts[0]);
+  const m = parts[1];
+  if (isNaN(h)) return val;
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return h12 + ':' + m + ' ' + ampm;
+}
+
+function renderSleepSummary() {
+  const scoreEl = document.getElementById('sleep-summary-score');
+  const hoursEl = document.getElementById('sleep-summary-hours');
+  const ratedEl = document.getElementById('sleep-summary-rated');
+  if (!scoreEl) return;
+  const entry = state.sleepLog[viewDate] || {};
+  if (entry.sleepScore != null) {
+    scoreEl.textContent = entry.sleepScore;
+    scoreEl.style.color = entry.sleepScore >= 85 ? 'var(--green)' : entry.sleepScore >= 70 ? 'var(--blue)' : 'var(--orange)';
+  } else { scoreEl.textContent = '--'; scoreEl.style.color = 'var(--text)'; }
+  if (entry.sleepDuration != null) {
+    hoursEl.textContent = entry.sleepDuration.toFixed(1) + 'h';
+    hoursEl.style.color = 'var(--blue)';
+  } else { hoursEl.textContent = '--'; hoursEl.style.color = 'var(--text)'; }
+  if (entry.restedRating != null) {
+    ratedEl.textContent = entry.restedRating;
+    ratedEl.style.color = entry.restedRating >= 8 ? 'var(--green)' : entry.restedRating >= 5 ? 'var(--blue)' : 'var(--orange)';
+  } else { ratedEl.textContent = '--'; ratedEl.style.color = 'var(--text)'; }
+}
+
+function renderSleepTab() {
+  const content = document.getElementById('sleep-content');
+  if (!content) return;
+  let html = '';
+  html += renderSleepWeekBannerHTML();
+  html += renderSleepEntryFormHTML();
+  if (shouldShowComparison()) {
+    html += renderSleepComparisonHTML();
+  }
+  html += renderPhotoReminderHTML();
+  html += renderSleepHistoryHTML();
+  content.innerHTML = html;
+}
+
+function renderSleepWeekBannerHTML() {
+  const info = getSleepWeekInfo(viewDate);
+  const suppDay = getSupplementDay(viewDate);
+  const isToday = viewDate === getToday();
+  let bannerClass = 'sleep-week-banner';
+  let title = '🌙 Sleep & Energy Log';
+  let subtitle = isToday ? "Tonight's entry" : formatDate(viewDate);
+  let note = '';
+  if (!state.sleepBaselineStart) {
+    note = '<div style="font-size:11px;color:var(--muted);margin-top:6px;">Your first entry sets the baseline start date. The first 7 nights are recorded as BASELINE WEEK with no comparisons.</div>';
+  } else if (info.isBaseline) {
+    bannerClass += ' baseline';
+    title = 'BASELINE WEEK';
+    subtitle = 'Night ' + info.dayInWeek + ' of 7';
+    note = '<div style="font-size:11px;color:var(--muted);margin-top:6px;">Recording only — no comparisons until Night 8. Started ' + formatDate(state.sleepBaselineStart) + '.</div>';
+  } else if (info.week >= 2) {
+    title = 'WEEK ' + info.week;
+    subtitle = 'Night ' + info.dayInWeek + ' of 7';
+  }
+  let badge = '';
+  if (suppDay) {
+    badge = '<span class="sleep-supplement-badge">DAY ' + suppDay + ' on YU SLEEP</span>';
+    bannerClass += ' supplement';
+  }
+  return `<div class="card ${bannerClass}">
+    <div class="card-title" style="margin-bottom:4px;">${title}${badge}</div>
+    <div class="section-sub">${subtitle}</div>
+    ${note}
+  </div>`;
+}
+
+function renderSleepEntryFormHTML() {
+  const entry = getSleepEntry(viewDate);
+  const suppDay = getSupplementDay(viewDate);
+  const isToday = viewDate === getToday();
+  const suppChecked = !!state.sleepSupplementStart;
+
+  function timeChips(fieldName, presets, selected) {
+    return presets.map(p => {
+      const s = selected === p.val ? ' selected' : '';
+      return `<button class="sleep-chip${s}" onclick="setSleepField('${fieldName}','${p.val}')">${p.label}</button>`;
+    }).join('');
+  }
+
+  function ratingChips(fieldName, selected) {
+    return SLEEP_RATING_VALUES.map(v => {
+      const s = selected === v ? ' selected' : '';
+      return `<button class="sleep-chip${s}" onclick="setSleepField('${fieldName}',${v})">${v}</button>`;
+    }).join('');
+  }
+
+  function minuteChips(selected) {
+    let chips = AWAKE_MINUTE_PRESETS.map(v => {
+      const s = selected === v ? ' selected' : '';
+      return `<button class="sleep-chip${s}" onclick="setSleepField('minutesToAwake',${v})">${v}</button>`;
+    }).join('');
+    chips += `<input type="number" min="0" max="120" placeholder="Other" style="width:70px;padding:8px 6px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-weight:600;text-align:center;-webkit-appearance:none;" value="${entry.minutesToAwake != null ? entry.minutesToAwake : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('minutesToAwake',v)">`;
+    return chips;
+  }
+
+  function eyeButtons(selected) {
+    return EYE_ICONS.map(icon => {
+      const s = selected === icon.key ? ' selected' : '';
+      return `<button class="sleep-eye-btn${s}" onclick="setSleepField('eyeIcon','${icon.key}')">
+        <span style="font-size:24px;">${icon.icon}</span>
+        <div class="eye-label">${icon.label}</div>
+      </button>`;
+    }).join('');
+  }
+
+  function wakeCountChips(fieldName, selected) {
+    return WAKE_COUNT_VALUES.map(v => {
+      const label = v === 5 ? '5+' : String(v);
+      const s = selected === v ? ' selected' : '';
+      return `<button class="sleep-chip${s}" onclick="setSleepField('${fieldName}',${v})">${label}</button>`;
+    }).join('');
+  }
+
+  let wakeTimesHTML = '';
+  const wakeTimes = entry.rememberedWakeTimes || [];
+  if (wakeTimes.length > 0) {
+    wakeTimesHTML = `<div style="margin-top:8px;">${wakeTimes.map((t, i) => {
+      return `<div class="sleep-wake-time-row">
+        <input type="time" value="${t}" onchange="updateWakeTime(${i}, this.value)">
+        <button class="sleep-wake-remove" onclick="removeWakeTime(${i})">✕</button>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  let watchOpenClass = entry.sleepScore != null ? ' open' : '';
+  let watchChevronRot = entry.sleepScore != null ? ' style="transform:rotate(180deg)"' : '';
+
+  return `<div class="card">
+    <div class="card-title">🌙 ${isToday ? "Tonight's" : formatDate(viewDate)} Sleep Log</div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Last Screen Time</div>
+      <div class="sleep-chip-group">${timeChips('screenTime', SCREEN_TIME_PRESETS, entry.screenTime)}</div>
+      <input type="time" id="sleep-screen-time" value="${entry.screenTime || ''}" onchange="var v=this.value;if(v)setSleepField('screenTime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Bedtime</div>
+      <div class="sleep-chip-group">${timeChips('bedtime', BEDTIME_PRESETS, entry.bedtime)}</div>
+      <input type="time" id="sleep-bedtime" value="${entry.bedtime || ''}" onchange="var v=this.value;if(v)setSleepField('bedtime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
+    </div>
+
+    <div class="sleep-collapse${watchOpenClass}" id="sleep-watch-collapse">
+      <div class="sleep-collapse-header" onclick="toggleWatchSync()">
+        <span class="lbl">📱 Watch Sync (Zepp)</span>
+        <span class="sleep-chevron"${watchChevronRot}>▼</span>
+      </div>
+      <div class="sleep-collapse-content">
+        <div class="sleep-input-group">
+          <label>Sleep Score</label>
+          <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepScore != null ? entry.sleepScore : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepScore',v)">
+        </div>
+        <div class="input-row" style="margin-bottom:8px;">
+          <div class="sleep-input-group">
+            <label>Duration (hrs)</label>
+            <input type="number" min="0" max="12" step="0.1" placeholder="e.g. 7.2" value="${entry.sleepDuration != null ? entry.sleepDuration : ''}" onchange="var v=parseFloat(this.value);if(!isNaN(v))setSleepField('sleepDuration',v)">
+          </div>
+          <div class="sleep-input-group">
+            <label>Regularity</label>
+            <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepRegularity != null ? entry.sleepRegularity : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepRegularity',v)">
+          </div>
+        </div>
+        <div class="sleep-input-group">
+          <label>Watch Wake-ups</label>
+          <input type="number" min="0" max="20" placeholder="e.g. 2" value="${entry.wakeUpsWatch != null ? entry.wakeUpsWatch : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('wakeUpsWatch',v)">
+        </div>
+        <div class="section-sub">Enter from Zepp app manually</div>
+      </div>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Rested on Waking</div>
+      <div class="sleep-chip-group">${ratingChips('restedRating', entry.restedRating)}</div>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Minutes Until Fully Awake</div>
+      <div class="sleep-chip-group">${minuteChips(entry.minutesToAwake)}</div>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">How Do Your Eyes Look?</div>
+      <div class="sleep-eye-selector">${eyeButtons(entry.eyeIcon)}</div>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Remembered Wake-ups (yours, not watch)</div>
+      <div class="sleep-chip-group">      ${wakeCountChips('rememberedWakeUpCount', entry.rememberedWakeUpCount)}</div>
+      ${wakeTimesHTML}
+      <button class="sleep-wake-add" onclick="addWakeTime()">+ Add time</button>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Sleep Time</div>
+      <div class="sleep-chip-group">${timeChips('sleepTime', BEDTIME_PRESETS, entry.sleepTime)}</div>
+      <input type="time" id="sleep-sleep-time" value="${entry.sleepTime || ''}" onchange="var v=this.value;if(v)setSleepField('sleepTime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">Roll-Over Wakes (in bed, mind racing)</div>
+      <div class="sleep-chip-group">${wakeCountChips('rollOverWakes', entry.rollOverWakes)}</div>
+    </div>
+
+    <div class="sleep-section">
+      <div class="sleep-section-title">3 PM Energy (1-10)</div>
+      <div class="sleep-chip-group">${ratingChips('energy3pm', entry.energy3pm)}</div>
+    </div>
+
+    <div class="sleep-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:700;">Yu Sleep Trial</span>
+          ${suppDay ? '<span style="font-size:9px;color:var(--green);background:rgba(67,160,71,0.15);padding:2px 8px;border-radius:8px;">Day ' + suppDay + '</span>' : ''}
+        </div>
+        <label class="toggle">
+          <input type="checkbox" ${suppChecked ? 'checked' : ''} onchange="toggleSupplementStart(this.checked)">
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+      ${state.sleepBaselineStart ? '<div style="font-size:10px;color:var(--muted);margin-top:6px;">Baseline started ' + formatDate(state.sleepBaselineStart) + '</div>' : ''}
+    </div>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+      <button class="btn-secondary" style="background:#1a0000;border-color:var(--red-dark);color:var(--red);" onclick="clearSleepEntry()">Clear Entry</button>
+    </div>
+  </div>`;
+}
+
+function renderSleepComparisonHTML() {
+  const info = getSleepWeekInfo(viewDate);
+  const baselineRange = getWeekDateRange(1);
+  const currentRange = getWeekDateRange(info.week);
+  const baselineAvgs = baselineRange ? computeWeeklyAverages(baselineRange.start, baselineRange.end) : null;
+  const currentAvgs = currentRange ? computeWeeklyAverages(currentRange.start, currentRange.end) : null;
+
+  let rows = '';
+  SLEEP_COMPARE_FIELDS.forEach(f => {
+    const bVal = baselineAvgs ? baselineAvgs[f.key] : null;
+    const cVal = currentAvgs ? currentAvgs[f.key] : null;
+    let changeHTML = '<span style="color:var(--muted)">—</span>';
+    if (bVal != null && cVal != null) {
+      let diff, isImprovement, isNeutral;
+      if (typeof bVal === 'string' && typeof cVal === 'string') {
+        // Time string comparison (sleepTime)
+        const toMin = t => {
+          const [h, m] = t.split(':').map(Number);
+          const min = h * 60 + m;
+          return min < 60 ? min + 1440 : min; // Handle overnight
+        };
+        const bMin = toMin(bVal), cMin = toMin(cVal);
+        diff = cMin - bMin;
+        isImprovement = f.better === 'earlier' ? (diff < 0) : (diff > 0);
+        isNeutral = Math.abs(diff) < 5; // Less than 5 minutes difference
+        if (isNeutral) {
+          changeHTML = '<span class="sleep-comp-change neutral">→ same</span>';
+        } else if (isImprovement) {
+          changeHTML = '<span class="sleep-comp-change up">↑ ' + formatTimeDisplay(cVal) + '</span>';
+        } else {
+          changeHTML = '<span class="sleep-comp-change down">↓ ' + formatTimeDisplay(cVal) + '</span>';
+        }
+      } else {
+        diff = cVal - bVal;
+        isImprovement = f.better === 'higher' ? (diff > 0) : (diff < 0);
+        isNeutral = Math.abs(diff) < 0.05;
+        if (isNeutral) {
+          changeHTML = '<span class="sleep-comp-change neutral">→ same</span>';
+        } else if (isImprovement) {
+          const sign = diff > 0 ? '+' : '';
+          changeHTML = '<span class="sleep-comp-change up">↑ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
+        } else {
+          const sign = diff > 0 ? '+' : '';
+          changeHTML = '<span class="sleep-comp-change down">↓ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
+        }
+      }
+    }
+    const bDisplay = bVal != null ? f.fmt(bVal) : '—';
+    const cDisplay = cVal != null ? f.fmt(cVal) : '—';
+    rows += `<tr>
+      <td style="color:var(--muted);font-size:11px;">${f.label}</td>
+      <td style="font-weight:700;color:var(--blue);text-align:center;">${bDisplay}</td>
+      <td style="font-weight:700;text-align:center;">${cDisplay}</td>
+      <td style="text-align:center;">${changeHTML}</td>
+    </tr>`;
+  });
+
+  let note = '';
+  if (baselineAvgs && currentAvgs) {
+    note = '<div style="font-size:10px;color:var(--muted);margin-top:8px;">Baseline: ' + baselineAvgs.dayCount + ' days · Week ' + info.week + ': ' + currentAvgs.dayCount + ' days</div>';
+  }
+
+  return `<div class="card sleep-comparison">
+    <div class="sleep-comparison-title">WEEK ${info.week} vs BASELINE</div>
+    <table class="sleep-comparison-table">
+      <thead><tr style="border-bottom:1px solid var(--border);"><th style="color:var(--muted);font-size:10px;">Field</th><th style="color:var(--blue);font-size:10px;">Baseline</th><th style="font-size:10px;">Current</th><th style="color:var(--muted);font-size:10px;">Δ Change</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${note}
+  </div>`;
+}
+
+function renderPhotoReminderHTML() {
+  const today = getToday();
+  const lastPhoto = state.sleepPhotoDate;
+  const enabled = state.sleepPhotoEnabled;
+  let due = false;
+  let nextDue = null;
+  let daysOverdue = 0;
+
+  if (lastPhoto) {
+    const last = new Date(lastPhoto + 'T12:00:00');
+    const now = new Date(today + 'T12:00:00');
+    const daysSince = Math.floor((now - last) / (1000*60*60*24));
+    if (daysSince >= 7) { due = true; daysOverdue = daysSince - 7; }
+    const next = new Date(last);
+    next.setDate(next.getDate() + 7);
+    nextDue = localDateStr(next);
+  } else {
+    due = true;
+  }
+
+  let bgClass = due ? 'sleep-photo-due' : '';
+  let title = due ? 'PHOTO DUE' : 'Weekly Photo';
+  let icon = due ? '📸' : '📷';
+  let body = '';
+  if (due && !lastPhoto) {
+    body = '<div class="section-sub">Take your first weekly progress photo — same angle, same lighting, face + eyes.</div>';
+  } else if (due) {
+    const overdueText = daysOverdue > 0 ? (daysOverdue + ' day' + (daysOverdue > 1 ? 's' : '') + ' overdue') : 'Due today';
+    body = `<div class="section-sub">${overdueText} · Same angle, same lighting, face + eyes.</div>`;
+  } else {
+    body = `<div class="section-sub">Next photo due: ${formatDate(nextDue)} · Same angle, same lighting, face + eyes.</div>`;
+  }
+
+  return `<div class="card sleep-photo-card ${bgClass}">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="card-title" style="margin-bottom:0;">${icon} ${title}</div>
+      <label class="toggle" style="width:40px;height:22px;">
+        <input type="checkbox" ${enabled ? 'checked' : ''} onchange="togglePhotoReminder(this.checked)">
+        <div class="toggle-track"></div>
+        <div class="toggle-thumb" style="width:14px;height:14px;top:4px;"></div>
+      </label>
+    </div>
+    ${body}
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      ${due ? '<button class="btn-secondary" style="flex:1;padding:8px;font-size:12px;" onclick="markPhotoTaken()">Log Photo Taken</button>' : '<button class="btn-secondary" style="flex:1;padding:8px;font-size:12px;" onclick="markPhotoTaken()">Mark Taken</button>'}
+    </div>
+  </div>`;
+}
+
+function togglePhotoReminder(checked) {
+  state.sleepPhotoEnabled = checked;
+  saveState();
+  renderSleepTab();
+  showToast(checked ? '📸 Photo reminders on' : '📸 Photo reminders off');
+}
+
+function markPhotoTaken() {
+  state.sleepPhotoDate = getToday();
+  saveState();
+  renderSleepTab();
+  showToast('Photo logged! Next due in 7 days');
+}
+
+function renderSleepHistoryHTML() {
+  const dates = Object.keys(state.sleepLog).filter(d => {
+    const e = state.sleepLog[d];
+    return e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepTime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.rollOverWakes != null || e.energy3pm != null);
+  });
+  if (!dates.length) {
+    return `<div class="card">
+      <div class="card-title">Sleep History</div>
+      <div style="font-size:12px;color:var(--muted);padding:12px 0;">No sleep entries yet — log your first sleep above.</div>
+    </div>`;
+  }
+  dates.sort((a, b) => b.localeCompare(a));
+
+  let html = `<div class="card">
+    <div class="card-title">Sleep History (${dates.length} entries)</div>
+    <table class="sleep-history-table">
+      <thead><tr>
+     <th>Date</th><th>Screen→Bed</th><th>Sleep Time</th><th>Score/Dur</th><th>Rested</th><th>Eyes</th><th>Roll-Overs</th><th>Energy</th>
+       </tr></thead>
+      <tbody>`;
+
+  dates.forEach(d => {
+    const e = state.sleepLog[d];
+    const isToday = d === getToday();
+    const screenTime = formatTimeDisplay(e.screenTime);
+    const bedtime = formatTimeDisplay(e.bedtime);
+    const sleepTimeDisplay = formatTimeDisplay(e.sleepTime);
+    const scoreDur = (e.sleepScore != null || e.sleepDuration != null)
+      ? `${e.sleepScore != null ? e.sleepScore : '--'} / ${e.sleepDuration != null ? e.sleepDuration.toFixed(1) + 'h' : '--'}`
+      : '—';
+    const rested = e.restedRating != null ? e.restedRating : '—';
+    const eyeIcon = e.eyeIcon ? (EYE_ICONS.find(i => i.key === e.eyeIcon) || {}).icon || '—' : '—';
+    const rollOvers = e.rollOverWakes != null ? e.rollOverWakes : '—';
+    const energy = e.energy3pm != null ? e.energy3pm : '—';
+    let scoreClass = '';
+    if (e.sleepScore != null) {
+      scoreClass = e.sleepScore >= 85 ? 'good' : e.sleepScore >= 70 ? 'ok' : 'poor';
+    }
+    html += `<tr onclick="goToDate('${d}')">
+      <td style="font-weight:700;${isToday ? 'color:var(--red)' : ''}">${isToday ? 'Today' : formatDate(d)}</td>
+       <td>${screenTime} → ${bedtime}</td>
+      <td>${sleepTimeDisplay}</td>
+      <td class="sleep-history-score ${scoreClass}">${scoreDur}</td>
+      <td>${rested}</td>
+      <td style="font-size:18px;text-align:center;">${eyeIcon}</td>
+      <td>${rollOvers}</td>
+      <td>${energy}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table></div>';
+  return html;
 }
 
 // Keep the scrollable content area below the header even when the header

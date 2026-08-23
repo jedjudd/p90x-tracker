@@ -1,7 +1,7 @@
 {
   "name": "P90X Level II Tracker",
-  "short_name": "P90X",
-  "description": "P90X food portion tracker with caffeine logging and body fat tracking",
+  "short_name": "P90X+",
+  "description": "P90X food portion tracker with caffeine logging, body fat tracking, and sleep & energy log",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0d0d0d",

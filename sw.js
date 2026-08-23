@@ -1,4 +1,4 @@
-const CACHE = 'p90x-v4';
+const CACHE = 'p90x-v5';
 // Only cache CDN assets — never the app HTML itself so updates land immediately
 const PRECACHE = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js'
