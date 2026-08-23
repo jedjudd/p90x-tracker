@@ -378,6 +378,24 @@
   }
   .sleep-wake-add:active { background: rgba(30,136,229,0.1); border-color: var(--blue); }
 
+  .sleep-slider-group input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%; height: 6px;
+    background: var(--card2); border-radius: 3px;
+    outline: none; background-image: none !important;
+  }
+  .sleep-slider-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--blue);
+    cursor: pointer; border: 2px solid var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .sleep-slider-group input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue); cursor: pointer;
+    border: 2px solid var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
   .sleep-week-banner {
     border-radius: 12px; padding: 14px; margin-bottom: 12px;
     border: 1px solid var(--blue); background: linear-gradient(135deg, #001020, #001830);
@@ -2578,16 +2596,16 @@ function renderGoalProgress() {
   }
   const sleepAvg = sleepDays ? Math.round(sleepSum / sleepDays) : null;
 
-  // 7-day avg roll-over wakes
-  let rollSum = 0, rollDays = 0;
+  // 7-day avg deep sleep
+  let deepSum = 0, deepDays = 0;
   for (let i = 0; i < 7; i++) {
     const d = new Date(today + 'T12:00:00');
     d.setDate(d.getDate() - i);
     const ds = localDateStr(d);
     const s = state.sleepLog[ds];
-    if (s && s.rollOverWakes != null) { rollSum += s.rollOverWakes; rollDays++; }
+    if (s && s.deepSleep != null) { deepSum += s.deepSleep; deepDays++; }
   }
-  const rollAvg = rollDays ? (rollSum / rollDays).toFixed(1) : null;
+  const deepAvg = deepDays ? (deepSum / deepDays).toFixed(1) : null;
 
   const bfColor   = (currentBf && bfGoal) ? (currentBf <= bfGoal ? 'var(--green)' : currentBf <= bfGoal + 3 ? 'var(--orange)' : 'var(--red)') : 'var(--text)';
   const cafColor  = cafAvg !== null ? (cafAvg <= cafGoal ? 'var(--green)' : cafAvg <= cafGoal * 1.2 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)';
@@ -2626,13 +2644,13 @@ function renderGoalProgress() {
         <div class="goal-progress-sub">Out of 100</div>
         ${sleepAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${sleepAvg}%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div>` : ''}
      </div>
-       <div class="goal-progress-item">
-         <div class="goal-progress-label">Roll-Over Wakes (7d avg)</div>
-         <div class="goal-progress-val" style="color:${rollAvg !== null ? (rollAvg <= 1 ? 'var(--green)' : rollAvg <= 3 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)'}">${rollAvg !== null ? rollAvg + '' : '—'}</div>
-         <div class="goal-progress-sub">Lower is better</div>
-         ${rollAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${Math.max(1,100-Math.round(rollAvg*20))}%;background:linear-gradient(90deg,var(--green),var(--orange))"></div></div>` : ''}
-       </div>
-      </div>`;
+      <div class="goal-progress-item">
+        <div class="goal-progress-label">Deep Sleep (7d avg)</div>
+        <div class="goal-progress-val" style="color:${deepAvg !== null ? (deepAvg >= 2 ? 'var(--green)' : deepAvg >= 1.5 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)'}">${deepAvg !== null ? deepAvg + 'h' : '—'}</div>
+        <div class="goal-progress-sub">Higher is better</div>
+        ${deepAvg !== null ? `<div class="goal-progress-bar"><div class="goal-progress-bar-fill" style="width:${Math.min(100,Math.round(deepAvg/3*100))}%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div>` : ''}
+      </div>
+    </div>`;
 }
 
 function renderHistChart() {
@@ -2657,12 +2675,12 @@ function renderHistChart() {
     const scoreData = days.map(d => { const s = state.sleepLog[d]; return s && s.sleepScore != null ? s.sleepScore : null; });
     const durData   = days.map(d => { const s = state.sleepLog[d]; return s && s.sleepDuration != null ? s.sleepDuration : null; });
     const energyData= days.map(d => { const s = state.sleepLog[d]; return s && s.energy3pm != null ? s.energy3pm : null; });
-    const rollData  = days.map(d => { const s = state.sleepLog[d]; return s && s.rollOverWakes != null ? s.rollOverWakes : null; });
+    const deepData  = days.map(d => { const s = state.sleepLog[d]; return s && s.deepSleep != null ? s.deepSleep : null; });
     datasets = [
       { label:'Sleep Duration (hrs)', data:durData, backgroundColor:'rgba(30,136,229,0.5)', borderColor:'#1e88e5', borderWidth:1, borderRadius:3, yAxisID:'yDur', spanGaps:true },
       { type:'line', label:'Sleep Score', data:scoreData, borderColor:'#43a047', borderWidth:2, pointRadius:3, pointBackgroundColor:'#43a047', tension:0.3, yAxisID:'yScore', spanGaps:true },
       { type:'line', label:'3PM Energy', data:energyData, borderColor:'#ff6f00', borderWidth:1.5, borderDash:[4,4], pointRadius:2, pointBackgroundColor:'#ff6f00', tension:0.3, yAxisID:'yEnergy', spanGaps:true },
-      { type:'line', label:'Roll-Over Wakes', data:rollData, borderColor:'#ab47bc', borderWidth:1.5, borderDash:[2,4], pointRadius:2, pointBackgroundColor:'#ab47bc', tension:0.3, yAxisID:'yRoll', spanGaps:true }
+      { type:'line', label:'Deep Sleep (hrs)', data:deepData, borderColor:'#ab47bc', borderWidth:1.5, borderDash:[2,4], pointRadius:2, pointBackgroundColor:'#ab47bc', tension:0.3, yAxisID:'yDeep', spanGaps:true }
     ];
   } else {
     const pctData = days.map(d => state.tracking[d] ? calcCompletionForDate(state.tracking[d]).pct : null);
@@ -2689,7 +2707,8 @@ function renderHistChart() {
         yDur: { position:'left', min:0, max:12, ticks:{ color:'#1e88e5', font:{ size:9 }, callback: v => v+'h' }, grid:{ color:'#1e1e1e' } },
         yScore: { position:'right', min:0, max:100, ticks:{ color:'#43a047', font:{ size:9 }, callback: v => v }, grid:{ display:false } },
         yEnergy: { position:'right', min:0, max:10, ticks:{ color:'#ff6f00', font:{ size:9 }, callback: v => v }, grid:{ display:false }, offset:true },
-        yRoll: { position:'right', min:0, max:10, ticks:{ color:'#ab47bc', font:{ size:9 }, callback: v => v }, grid:{ display:false }, offset:true }
+        yDeep: { position:'right', min:0, max:12, ticks:{ color:'#ab47bc', font:{ size:9 }, callback: v => v }, grid:{ display:false }, offset:true }
+      } : {
       } : {
         x: { ticks:{ color:'#555', font:{ size:9 }, maxRotation:45 }, grid:{ color:'#1e1e1e' } },
         yPct: { position:'left', min:0, max:100, ticks:{ color:'#e53935', font:{ size:9 }, callback: v => v+'%' }, grid:{ color:'#1e1e1e' } },
@@ -2725,7 +2744,7 @@ function renderHistTable() {
     const sl     = state.sleepLog[d];
     const sleepScore = sl && sl.sleepScore != null ? sl.sleepScore : null;
     const sleepDur   = sl && sl.sleepDuration != null ? sl.sleepDuration : null;
-    const rollWakes  = sl && sl.rollOverWakes != null ? sl.rollOverWakes : null;
+    const sleepDeep  = sl && sl.deepSleep != null ? sl.deepSleep : null;
     const isToday = d === today;
     const dt = new Date(d + 'T12:00:00');
     const dateLabel = isToday ? 'Today' : dt.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
@@ -2733,14 +2752,14 @@ function renderHistTable() {
     const calColor = t ? (cal >= targetCal ? 'var(--green)' : cal >= targetCal * 0.8 ? 'var(--orange)' : 'var(--muted)') : 'var(--muted)';
     const cafColor = cafMg > 0 ? (cafMg <= cafGoal ? 'var(--green)' : cafMg <= cafGoal * 1.2 ? 'var(--orange)' : 'var(--red)') : 'var(--muted)';
     const sleepClass = sleepScore !== null ? (sleepScore >= 85 ? 'good' : sleepScore >= 70 ? 'ok' : 'poor') : '';
-    const sleepText = sleepScore !== null ? sleepScore + (sleepDur ? '/' + sleepDur + 'h' : '') : (rollWakes != null ? rollWakes + ' rollovers' : '—');
-    const rolloversBadge = rollWakes != null && rollWakes > 0 ? '<span style="display:inline-block;background:rgba(171,71,187,0.15);color:#ab47bc;border-radius:4px;padding:0 4px;font-size:10px;">' + rollWakes + '🔄</span>' : '';
+    const sleepText = sleepScore !== null ? sleepScore + (sleepDur ? '/' + sleepDur + 'h' : '') : (sleepDeep != null ? formatDurationMMSS(sleepDeep) + ' deep' : '—');
+    const deepBadge = sleepDeep != null && sleepDeep >= 1.5 ? '<span style="display:inline-block;background:rgba(171,71,187,0.15);color:#ab47bc;border-radius:4px;padding:0 4px;font-size:10px;">' + formatDurationMMSS(sleepDeep) + ' deep</span>' : '';
     html += `<tr onclick="goToDate('${d}')">
       <td style="font-weight:700;${isToday?'color:var(--red)':''}">${dateLabel}</td>
       <td style="font-weight:800;color:${pctColor}">${t ? comp.pct+'%' : '—'}</td>
       <td style="font-weight:700;color:${calColor}">${t ? cal.toLocaleString() : '—'}</td>
       <td style="font-weight:700;color:${cafColor}">${cafMg > 0 ? cafMg+'mg' : '—'}</td>
-      <td style="font-weight:700;" class="sleep-history-score ${sleepClass}">${sleepText} ${rolloversBadge}</td>
+      <td style="font-weight:700;" class="sleep-history-score ${sleepClass}">${sleepText} ${deepBadge}</td>
     </tr>`;
   });
   html += '</tbody></table>';
@@ -2811,18 +2830,17 @@ const BEDTIME_PRESETS = [
 ];
 const AWAKE_MINUTE_PRESETS = [0, 5, 10, 15, 30, 60];
 const WAKE_COUNT_VALUES = [0, 1, 2, 3, 4, 5];
-const SLEEP_RATING_VALUES = [1,2,3,4,5,6,7,8,9,10];
 
 const SLEEP_COMPARE_FIELDS = [
   { key:'sleepScore',            label:'Sleep Score',      better:'higher', fmt:v => v != null ? Math.round(v) : null },
-  { key:'sleepDuration',         label:'Duration',         better:'higher', fmt:v => v != null ? v.toFixed(1) : null, unit:'h' },
-  { key:'sleepTime',             label:'Sleep Time',       better:'earlier', fmt:v => v != null ? formatTimeDisplay(v) : '—' },
+  { key:'sleepDuration',         label:'Duration',         better:'higher', fmt:v => v != null ? formatDurationMMSS(v) : '—' },
   { key:'sleepRegularity',       label:'Regularity',       better:'higher', fmt:v => v != null ? Math.round(v) : null },
+  { key:'deepSleep',             label:'Deep Sleep',       better:'higher', fmt:v => v != null ? formatDurationMMSS(v) : '—' },
+  { key:'awakeTime',             label:'Awake',            better:'lower',  fmt:v => v != null ? formatDurationMMSS(v) : '—' },
   { key:'wakeUpsWatch',          label:'Watch Wake-ups',   better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
-  { key:'rememberedWakeUpCount', label:'Remembered Wakes', better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
-  { key:'rollOverWakes',         label:'Roll-Over Wakes',  better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
   { key:'restedRating',          label:'Rested (1-10)',    better:'higher', fmt:v => v != null ? v.toFixed(1) : null },
   { key:'minutesToAwake',        label:'Min to Awake (min)',     better:'lower',  fmt:v => v != null ? Math.round(v) : null },
+  { key:'rememberedWakeUpCount', label:'Remembered Wakes', better:'lower',  fmt:v => v != null ? v.toFixed(1) : null },
   { key:'energy3pm',             label:'3PM Energy',       better:'higher', fmt:v => v != null ? v.toFixed(1) : null }
 ];
 
@@ -2935,31 +2953,14 @@ function computeWeeklyAverages(weekStart, weekEnd) {
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
     const ds = localDateStr(d);
     const e = state.sleepLog[ds];
-    if (e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.energy3pm != null || e.sleepTime || e.rollOverWakes != null)) entries.push(e);
+    if (e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.energy3pm != null || e.deepSleep != null || e.awakeTime != null)) entries.push(e);
   }
-  const avgFields = ['sleepScore','sleepDuration','sleepRegularity','wakeUpsWatch','restedRating','minutesToAwake','rememberedWakeUpCount','rollOverWakes','energy3pm'];
+  const avgFields = ['sleepScore','sleepDuration','sleepRegularity','deepSleep','awakeTime','wakeUpsWatch','restedRating','minutesToAwake','rememberedWakeUpCount','energy3pm'];
   const avgs = {};
   avgFields.forEach(f => {
     const vals = entries.map(e => e[f]).filter(v => v != null && !isNaN(v));
     avgs[f] = vals.length ? vals.reduce((a,b) => a+b, 0) / vals.length : null;
   });
-  // Average sleep time (convert HH:MM to minutes, average, format back)
-  const sleepTimeVals = entries.map(e => e.sleepTime).filter(v => v && /^([01]?\d|2[0-3]):[0-5]\d$/.test(v));
-  if (sleepTimeVals.length) {
-    const totalMin = sleepTimeVals.reduce((sum, t) => {
-      const [h, m] = t.split(':').map(Number);
-      const minFromMidnight = h * 60 + m;
-      // Handle overnight: if time is before noon, treat as previous day
-      return sum + (minFromMidnight < 60 ? minFromMidnight + 1440 : minFromMidnight);
-    }, 0);
-    let avgMin = Math.round(totalMin / sleepTimeVals.length);
-    if (avgMin >= 1440) avgMin -= 1440; // Back to 24-hour range
-    const h = Math.floor(avgMin / 60).toString().padStart(2, '0');
-    const m = (avgMin % 60).toString().padStart(2, '0');
-    avgs.sleepTime = `${h}:${m}`;
-  } else {
-    avgs.sleepTime = null;
-  }
   avgs.dayCount = entries.length;
   return avgs;
 }
@@ -2974,6 +2975,14 @@ function formatTimeDisplay(val) {
   const ampm = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 || 12;
   return h12 + ':' + m + ' ' + ampm;
+}
+
+function formatDurationMMSS(hours) {
+  if (hours == null || isNaN(hours)) return '';
+  const totalMin = Math.round(hours * 60);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return h + ':' + m.toString().padStart(2, '0');
 }
 
 function renderSleepSummary() {
@@ -3054,13 +3063,6 @@ function renderSleepEntryFormHTML() {
     }).join('');
   }
 
-  function ratingChips(fieldName, selected) {
-    return SLEEP_RATING_VALUES.map(v => {
-      const s = selected === v ? ' selected' : '';
-      return `<button class="sleep-chip${s}" onclick="setSleepField('${fieldName}',${v})">${v}</button>`;
-    }).join('');
-  }
-
   function minuteChips(selected) {
     let chips = AWAKE_MINUTE_PRESETS.map(v => {
       const s = selected === v ? ' selected' : '';
@@ -3108,13 +3110,13 @@ function renderSleepEntryFormHTML() {
     <div class="sleep-section">
       <div class="sleep-section-title">Last Screen Time</div>
       <div class="sleep-chip-group">${timeChips('screenTime', SCREEN_TIME_PRESETS, entry.screenTime)}</div>
-      <input type="time" id="sleep-screen-time" value="${entry.screenTime || ''}" onchange="var v=this.value;if(v)setSleepField('screenTime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
+      <input type="text" id="sleep-screen-time" readonly value="${entry.screenTime ? formatTimeDisplay(entry.screenTime) : ''}" onclick="var e=prompt('Enter screen time (HH:MM):', '${entry.screenTime || ''}');if(e!==null){var m=/^(\d{1,2}):(\d{2})$/.exec(e.trim());if(m)setSleepField('screenTime',m[1].padStart(2,'0')+':'+m[2])}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;cursor:pointer;-webkit-appearance:none;">
     </div>
 
     <div class="sleep-section">
       <div class="sleep-section-title">Bedtime</div>
       <div class="sleep-chip-group">${timeChips('bedtime', BEDTIME_PRESETS, entry.bedtime)}</div>
-      <input type="time" id="sleep-bedtime" value="${entry.bedtime || ''}" onchange="var v=this.value;if(v)setSleepField('bedtime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
+      <input type="text" id="sleep-bedtime" readonly value="${entry.bedtime ? formatTimeDisplay(entry.bedtime) : ''}" onclick="var e=prompt('Enter bedtime (HH:MM):', '${entry.bedtime || ''}');if(e!==null){var m=/^(\d{1,2}):(\d{2})$/.exec(e.trim());if(m)setSleepField('bedtime',m[1].padStart(2,'0')+':'+m[2])}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;cursor:pointer;-webkit-appearance:none;">
     </div>
 
     <div class="sleep-collapse${watchOpenClass}" id="sleep-watch-collapse">
@@ -3122,32 +3124,47 @@ function renderSleepEntryFormHTML() {
         <span class="lbl">📱 Watch Sync (Zepp)</span>
         <span class="sleep-chevron"${watchChevronRot}>▼</span>
       </div>
-      <div class="sleep-collapse-content">
-        <div class="sleep-input-group">
-          <label>Sleep Score</label>
-          <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepScore != null ? entry.sleepScore : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepScore',v)">
-        </div>
-        <div class="input-row" style="margin-bottom:8px;">
-          <div class="sleep-input-group">
-            <label>Duration (hrs)</label>
-            <input type="number" min="0" max="12" step="0.1" placeholder="e.g. 7.2" value="${entry.sleepDuration != null ? entry.sleepDuration : ''}" onchange="var v=parseFloat(this.value);if(!isNaN(v))setSleepField('sleepDuration',v)">
-          </div>
-          <div class="sleep-input-group">
-            <label>Regularity</label>
-            <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepRegularity != null ? entry.sleepRegularity : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepRegularity',v)">
-          </div>
-        </div>
-        <div class="sleep-input-group">
-          <label>Watch Wake-ups</label>
-          <input type="number" min="0" max="20" placeholder="e.g. 2" value="${entry.wakeUpsWatch != null ? entry.wakeUpsWatch : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('wakeUpsWatch',v)">
-        </div>
-        <div class="section-sub">Enter from Zepp app manually</div>
-      </div>
+     <div class="sleep-collapse-content">
+         <div class="sleep-input-group">
+           <label>Sleep Score</label>
+           <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepScore != null ? entry.sleepScore : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepScore',v)">
+         </div>
+         <div class="input-row" style="margin-bottom:8px;">
+           <div class="sleep-input-group">
+             <label>Duration (hh:mm)</label>
+             <input type="text" inputmode="numeric" placeholder="e.g. 7:30" value="${entry.sleepDuration != null ? formatDurationMMSS(entry.sleepDuration) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('sleepDuration',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+           </div>
+           <div class="sleep-input-group">
+             <label>Regularity</label>
+             <input type="number" min="0" max="100" placeholder="e.g. 85" value="${entry.sleepRegularity != null ? entry.sleepRegularity : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('sleepRegularity',v)">
+           </div>
+         </div>
+         <div class="input-row" style="margin-bottom:8px;">
+           <div class="sleep-input-group">
+             <label>Deep Sleep (hh:mm)</label>
+             <input type="text" inputmode="numeric" placeholder="e.g. 2:15" value="${entry.deepSleep != null ? formatDurationMMSS(entry.deepSleep) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('deepSleep',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+           </div>
+           <div class="sleep-input-group">
+             <label>Awake (hh:mm)</label>
+             <input type="text" inputmode="numeric" placeholder="e.g. 0:30" value="${entry.awakeTime != null ? formatDurationMMSS(entry.awakeTime) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('awakeTime',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+           </div>
+         </div>
+         <div class="sleep-input-group">
+           <label>Watch Wake-ups</label>
+           <input type="number" min="0" max="20" placeholder="e.g. 2" value="${entry.wakeUpsWatch != null ? entry.wakeUpsWatch : ''}" onchange="var v=parseInt(this.value);if(!isNaN(v))setSleepField('wakeUpsWatch',v)">
+         </div>
+         <div class="section-sub">Enter from Zepp app manually</div>
+       </div>
     </div>
 
     <div class="sleep-section">
-      <div class="sleep-section-title">Rested on Waking</div>
-      <div class="sleep-chip-group">${ratingChips('restedRating', entry.restedRating)}</div>
+      <div class="sleep-section-title">Rested on Waking (1-10)</div>
+      <div class="sleep-slider-group">
+        <input type="range" min="1" max="10" value="${entry.restedRating != null ? entry.restedRating : 5}" onchange="setSleepField('restedRating',parseInt(this.value))" style="width:100%;">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+          <span>1</span><span>3</span><span>5</span><span>7</span><span>10</span>
+        </div>
+      </div>
     </div>
 
     <div class="sleep-section">
@@ -3168,19 +3185,13 @@ function renderSleepEntryFormHTML() {
     </div>
 
     <div class="sleep-section">
-      <div class="sleep-section-title">Sleep Time</div>
-      <div class="sleep-chip-group">${timeChips('sleepTime', BEDTIME_PRESETS, entry.sleepTime)}</div>
-      <input type="time" id="sleep-sleep-time" value="${entry.sleepTime || ''}" onchange="var v=this.value;if(v)setSleepField('sleepTime',v)" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;-webkit-appearance:none;">
-    </div>
-
-    <div class="sleep-section">
-      <div class="sleep-section-title">Roll-Over Wakes (in bed, mind racing)</div>
-      <div class="sleep-chip-group">${wakeCountChips('rollOverWakes', entry.rollOverWakes)}</div>
-    </div>
-
-    <div class="sleep-section">
       <div class="sleep-section-title">3 PM Energy (1-10)</div>
-      <div class="sleep-chip-group">${ratingChips('energy3pm', entry.energy3pm)}</div>
+      <div class="sleep-slider-group">
+        <input type="range" min="1" max="10" value="${entry.energy3pm != null ? entry.energy3pm : 5}" onchange="setSleepField('energy3pm',parseInt(this.value))" style="width:100%;">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+          <span>1</span><span>3</span><span>5</span><span>7</span><span>10</span>
+        </div>
+      </div>
     </div>
 
     <div class="sleep-section">
@@ -3217,38 +3228,17 @@ function renderSleepComparisonHTML() {
     const cVal = currentAvgs ? currentAvgs[f.key] : null;
     let changeHTML = '<span style="color:var(--muted)">—</span>';
     if (bVal != null && cVal != null) {
-      let diff, isImprovement, isNeutral;
-      if (typeof bVal === 'string' && typeof cVal === 'string') {
-        // Time string comparison (sleepTime)
-        const toMin = t => {
-          const [h, m] = t.split(':').map(Number);
-          const min = h * 60 + m;
-          return min < 60 ? min + 1440 : min; // Handle overnight
-        };
-        const bMin = toMin(bVal), cMin = toMin(cVal);
-        diff = cMin - bMin;
-        isImprovement = f.better === 'earlier' ? (diff < 0) : (diff > 0);
-        isNeutral = Math.abs(diff) < 5; // Less than 5 minutes difference
-        if (isNeutral) {
-          changeHTML = '<span class="sleep-comp-change neutral">→ same</span>';
-        } else if (isImprovement) {
-          changeHTML = '<span class="sleep-comp-change up">↑ ' + formatTimeDisplay(cVal) + '</span>';
-        } else {
-          changeHTML = '<span class="sleep-comp-change down">↓ ' + formatTimeDisplay(cVal) + '</span>';
-        }
+      const diff = cVal - bVal;
+      const isImprovement = f.better === 'higher' ? (diff > 0) : (diff < 0);
+      const isNeutral = Math.abs(diff) < 0.05;
+      if (isNeutral) {
+        changeHTML = '<span class="sleep-comp-change neutral">→ same</span>';
+      } else if (isImprovement) {
+        const sign = diff > 0 ? '+' : '';
+        changeHTML = '<span class="sleep-comp-change up">↑ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
       } else {
-        diff = cVal - bVal;
-        isImprovement = f.better === 'higher' ? (diff > 0) : (diff < 0);
-        isNeutral = Math.abs(diff) < 0.05;
-        if (isNeutral) {
-          changeHTML = '<span class="sleep-comp-change neutral">→ same</span>';
-        } else if (isImprovement) {
-          const sign = diff > 0 ? '+' : '';
-          changeHTML = '<span class="sleep-comp-change up">↑ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
-        } else {
-          const sign = diff > 0 ? '+' : '';
-          changeHTML = '<span class="sleep-comp-change down">↓ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
-        }
+        const sign = diff > 0 ? '+' : '';
+        changeHTML = '<span class="sleep-comp-change down">↓ ' + sign + f.fmt(diff) + (f.unit || '') + '</span>';
       }
     }
     const bDisplay = bVal != null ? f.fmt(bVal) : '—';
@@ -3284,24 +3274,24 @@ function renderPhotoReminderHTML() {
   let nextDue = null;
   let daysOverdue = 0;
 
-  if (lastPhoto) {
+   if (lastPhoto) {
     const last = new Date(lastPhoto + 'T12:00:00');
     const now = new Date(today + 'T12:00:00');
     const daysSince = Math.floor((now - last) / (1000*60*60*24));
-    if (daysSince >= 7) { due = true; daysOverdue = daysSince - 7; }
+    if (daysSince >= 1) { due = true; daysOverdue = daysSince - 1; }
     const next = new Date(last);
-    next.setDate(next.getDate() + 7);
+    next.setDate(next.getDate() + 1);
     nextDue = localDateStr(next);
   } else {
     due = true;
   }
 
   let bgClass = due ? 'sleep-photo-due' : '';
-  let title = due ? 'PHOTO DUE' : 'Weekly Photo';
+  let title = due ? 'PHOTO DUE' : 'Daily Photo';
   let icon = due ? '📸' : '📷';
   let body = '';
-  if (due && !lastPhoto) {
-    body = '<div class="section-sub">Take your first weekly progress photo — same angle, same lighting, face + eyes.</div>';
+   if (due && !lastPhoto) {
+    body = '<div class="section-sub">Take your first daily progress photo — same angle, same lighting, face + eyes.</div>';
   } else if (due) {
     const overdueText = daysOverdue > 0 ? (daysOverdue + ' day' + (daysOverdue > 1 ? 's' : '') + ' overdue') : 'Due today';
     body = `<div class="section-sub">${overdueText} · Same angle, same lighting, face + eyes.</div>`;
@@ -3336,13 +3326,13 @@ function markPhotoTaken() {
   state.sleepPhotoDate = getToday();
   saveState();
   renderSleepTab();
-  showToast('Photo logged! Next due in 7 days');
+  showToast('Photo logged! Next due tomorrow');
 }
 
 function renderSleepHistoryHTML() {
   const dates = Object.keys(state.sleepLog).filter(d => {
     const e = state.sleepLog[d];
-    return e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepTime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.rollOverWakes != null || e.energy3pm != null);
+    return e && Object.keys(e).length > 0 && (e.screenTime || e.bedtime || e.sleepScore != null || e.sleepDuration != null || e.restedRating != null || e.deepSleep != null || e.energy3pm != null);
   });
   if (!dates.length) {
     return `<div class="card">
@@ -3356,22 +3346,20 @@ function renderSleepHistoryHTML() {
     <div class="card-title">Sleep History (${dates.length} entries)</div>
     <table class="sleep-history-table">
       <thead><tr>
-     <th>Date</th><th>Screen→Bed</th><th>Sleep Time</th><th>Score/Dur</th><th>Rested</th><th>Eyes</th><th>Roll-Overs</th><th>Energy</th>
+     <th>Date</th><th>Screen→Bed</th><th>Score/Dur</th><th>Rested</th><th>Eyes</th><th>Energy</th>
        </tr></thead>
       <tbody>`;
 
   dates.forEach(d => {
     const e = state.sleepLog[d];
     const isToday = d === getToday();
-    const screenTime = formatTimeDisplay(e.screenTime);
+     const screenTime = formatTimeDisplay(e.screenTime);
     const bedtime = formatTimeDisplay(e.bedtime);
-    const sleepTimeDisplay = formatTimeDisplay(e.sleepTime);
     const scoreDur = (e.sleepScore != null || e.sleepDuration != null)
       ? `${e.sleepScore != null ? e.sleepScore : '--'} / ${e.sleepDuration != null ? e.sleepDuration.toFixed(1) + 'h' : '--'}`
       : '—';
     const rested = e.restedRating != null ? e.restedRating : '—';
     const eyeIcon = e.eyeIcon ? (EYE_ICONS.find(i => i.key === e.eyeIcon) || {}).icon || '—' : '—';
-    const rollOvers = e.rollOverWakes != null ? e.rollOverWakes : '—';
     const energy = e.energy3pm != null ? e.energy3pm : '—';
     let scoreClass = '';
     if (e.sleepScore != null) {
@@ -3380,11 +3368,9 @@ function renderSleepHistoryHTML() {
     html += `<tr onclick="goToDate('${d}')">
       <td style="font-weight:700;${isToday ? 'color:var(--red)' : ''}">${isToday ? 'Today' : formatDate(d)}</td>
        <td>${screenTime} → ${bedtime}</td>
-      <td>${sleepTimeDisplay}</td>
       <td class="sleep-history-score ${scoreClass}">${scoreDur}</td>
       <td>${rested}</td>
       <td style="font-size:18px;text-align:center;">${eyeIcon}</td>
-      <td>${rollOvers}</td>
       <td>${energy}</td>
     </tr>`;
   });
