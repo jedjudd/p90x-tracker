@@ -3132,7 +3132,7 @@ function renderSleepEntryFormHTML() {
          <div class="input-row" style="margin-bottom:8px;">
            <div class="sleep-input-group">
              <label>Duration (hh:mm)</label>
-             <input type="text" inputmode="numeric" placeholder="e.g. 7:30" value="${entry.sleepDuration != null ? formatDurationMMSS(entry.sleepDuration) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('sleepDuration',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+             <input type="text" inputmode="numeric" placeholder="e.g. 7:30" value="${entry.sleepDuration != null ? formatDurationMMSS(entry.sleepDuration) : ''}" oninput="var v=this.value.replace(/\s/g,'');var m=/^(\d+):?(\d*)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]||0);setSleepField('sleepDuration',Math.round(mins/60)*100)/100}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
            </div>
            <div class="sleep-input-group">
              <label>Regularity</label>
@@ -3142,11 +3142,11 @@ function renderSleepEntryFormHTML() {
          <div class="input-row" style="margin-bottom:8px;">
            <div class="sleep-input-group">
              <label>Deep Sleep (hh:mm)</label>
-             <input type="text" inputmode="numeric" placeholder="e.g. 2:15" value="${entry.deepSleep != null ? formatDurationMMSS(entry.deepSleep) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('deepSleep',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+             <input type="text" inputmode="numeric" placeholder="e.g. 2:15" value="${entry.deepSleep != null ? formatDurationMMSS(entry.deepSleep) : ''}" oninput="var v=this.value.replace(/\s/g,'');var m=/^(\d+):?(\d*)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]||0);setSleepField('deepSleep',Math.round(mins/60)*100)/100}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
            </div>
            <div class="sleep-input-group">
              <label>Awake (hh:mm)</label>
-             <input type="text" inputmode="numeric" placeholder="e.g. 0:30" value="${entry.awakeTime != null ? formatDurationMMSS(entry.awakeTime) : ''}" onchange="var v=this.value;var m=/^(\d+):(\d+)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]);setSleepField('awakeTime',mins/60)}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
+             <input type="text" inputmode="numeric" placeholder="e.g. 0:30" value="${entry.awakeTime != null ? formatDurationMMSS(entry.awakeTime) : ''}" oninput="var v=this.value.replace(/\s/g,'');var m=/^(\d+):?(\d*)$/.exec(v);if(m){var mins=parseInt(m[1])*60+parseInt(m[2]||0);setSleepField('awakeTime',Math.round(mins/60)*100)/100}" style="width:100%;padding:10px;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-weight:600;text-align:center;">
            </div>
          </div>
          <div class="sleep-input-group">
