@@ -1238,6 +1238,33 @@ const REMINDERS = [
 ];
 
 // ========== STATE ==========
+// ---- Script URL persistence: localStorage + cookie + IndexedDB, so it survives storage purges ----
+function readUrlCookie() {
+  const m = document.cookie.match(/(?:^|; )p90x_script_url=([^;]*)/);
+  return m ? decodeURIComponent(m[1]) : '';
+}
+function idbOp(mode, fn) {
+  return new Promise(res => {
+    try {
+      const rq = indexedDB.open('p90x', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onerror = () => res(null);
+      rq.onsuccess = () => {
+        const tx = rq.result.transaction('kv', mode);
+        const r = fn(tx.objectStore('kv'));
+        tx.oncomplete = () => res(r && r.result !== undefined ? r.result : null);
+        tx.onerror = () => res(null);
+      };
+    } catch (e) { res(null); }
+  });
+}
+function persistScriptUrl(url) {
+  try { localStorage.setItem('p90x_script_url', url); } catch (e) {}
+  try { document.cookie = 'p90x_script_url=' + encodeURIComponent(url) + '; max-age=31536000; path=/; SameSite=Lax; Secure'; } catch (e) {}
+  idbOp('readwrite', st => st.put(url, 'script_url'));
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+
 let state = {
   phase: parseInt(localStorage.getItem('p90x_phase') || '1'),
   today: localDateStr(new Date()),
@@ -1247,7 +1274,7 @@ let state = {
   bodyWeight: parseFloat(localStorage.getItem('p90x_weight') || '') || null,
   reminders: JSON.parse(localStorage.getItem('p90x_reminders') || 'null'),
   streak: JSON.parse(localStorage.getItem('p90x_streak') || '{}'),
-  scriptUrl: localStorage.getItem('p90x_script_url') || '',
+  scriptUrl: localStorage.getItem('p90x_script_url') || readUrlCookie() || '',
   lastSync: localStorage.getItem('p90x_last_sync') || '',
   caffeineLog: JSON.parse(localStorage.getItem('p90x_caf_log') || '{}'),
   caffeineGoal: parseInt(localStorage.getItem('p90x_caf_goal') || '270'),
@@ -1340,7 +1367,7 @@ function saveState() {
   localStorage.setItem('p90x_weight', state.bodyWeight);
   localStorage.setItem('p90x_reminders', JSON.stringify(state.reminders));
   localStorage.setItem('p90x_streak', JSON.stringify(state.streak));
-  localStorage.setItem('p90x_script_url', state.scriptUrl);
+  persistScriptUrl(state.scriptUrl);
   localStorage.setItem('p90x_last_sync', state.lastSync);
   localStorage.setItem('p90x_caf_log', JSON.stringify(state.caffeineLog));
   localStorage.setItem('p90x_caf_goal', state.caffeineGoal);
@@ -1960,7 +1987,7 @@ function autoSaveScriptUrl(val) {
   _urlSaveTimer = setTimeout(() => {
     if (val.trim().startsWith('https://')) {
       state.scriptUrl = val.trim();
-      localStorage.setItem('p90x_script_url', state.scriptUrl);
+      persistScriptUrl(state.scriptUrl);
       const badge = document.getElementById('url-saved-badge');
       if (badge) { badge.style.display = 'inline'; setTimeout(() => badge.style.display = 'none', 2000); }
       updateHdrSync();
@@ -1972,7 +1999,7 @@ function saveScriptUrl() {
   const url = document.getElementById('script-url-input').value.trim();
   if (!url.startsWith('https://')) { showToast('⚠️ Enter a valid https:// URL'); return; }
   state.scriptUrl = url;
-  localStorage.setItem('p90x_script_url', state.scriptUrl);
+  persistScriptUrl(state.scriptUrl);
   saveState();
   updateSyncStatus();
   updateHdrSync();
@@ -2178,7 +2205,7 @@ function init() {
   const urlParam = new URLSearchParams(location.search).get('url');
   if (urlParam && urlParam.startsWith('https://') && !state.scriptUrl) {
     state.scriptUrl = urlParam;
-    localStorage.setItem('p90x_script_url', state.scriptUrl);
+    persistScriptUrl(state.scriptUrl);
   }
   if (urlParam) {
     const params = new URLSearchParams(location.search);
@@ -2186,6 +2213,14 @@ function init() {
     const rest = params.toString();
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
+
+  // Restore saved URL from backup stores if localStorage was cleared; keep all stores in sync
+  if (state.scriptUrl) persistScriptUrl(state.scriptUrl);
+  else idbOp('readonly', st => st.get('script_url')).then(u => {
+    if (u && u.startsWith('https://') && !state.scriptUrl) {
+      state.scriptUrl = u; persistScriptUrl(u); updateSyncStatus(); updateHdrSync();
+    }
+  });
 
   updateHeader();
   renderTodayTab();
